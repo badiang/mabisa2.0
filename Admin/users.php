@@ -57,7 +57,7 @@ require_once '../db/db.php';
               <div style="float: right;">
                 <div class="row">
                   <button class="btn btn-sm btn-primary add-user-btn" data-toggle="modal" data-target="#crud-user">Add User</button>
-                  <button class="btn btn-sm btn-primary add-user-btn ml-2" data-toggle="modal" data-target="#roles">Manage roles</button>
+                  <a class="btn btn-sm btn-primary ml-2" href="roles.php" data-transition="view">Manage roles</a>
                 </div>
               </div>
             </div>
@@ -74,11 +74,11 @@ require_once '../db/db.php';
                   ?>
                     <thead>
                       <tr>
-                        <th>Fullname</th>
+                        <th>Full Name</th>
                         <th>Username</th>
                         <th>Role</th>
                         <th>Barangay</th>
-                        <th>Action</th>
+                        <th>Actions</th>
                       </tr>
                     </thead>
                     <?php if ($count > 10) { ?>
@@ -88,7 +88,7 @@ require_once '../db/db.php';
                           <th>Username</th>
                           <th>Role</th>
                           <th>Barangay</th>
-                          <th>Action</th>
+                          <th>Actions</th>
                         </tr>
                       </tfoot>
                     <?php } ?>
