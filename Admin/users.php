@@ -20,6 +20,7 @@ require_once '../db/db.php';
 <head>
   <?php require 'common/head.php' ?>
   <script src="../js/users.js" defer></script>
+  <script src="../js/crud-user.js" defer></script>
   <script src="../js/util/confirmation.js" defer></script>
   <script src="../js/util/alert.js" defer></script>
   <script src="../js/util/input-validation.js" defer></script>
@@ -57,7 +58,7 @@ require_once '../db/db.php';
               <div style="float: right;">
                 <div class="row">
                   <button class="btn btn-sm btn-primary add-user-btn" data-toggle="modal" data-target="#crud-user">Add User</button>
-                  <button class="btn btn-sm btn-primary add-user-btn ml-2" data-toggle="modal" data-target="#roles">Manage roles</button>
+                  <a class="btn btn-sm btn-primary ml-2" href="roles.php" data-transition="view">Manage roles</a>
                 </div>
               </div>
             </div>
@@ -74,11 +75,11 @@ require_once '../db/db.php';
                   ?>
                     <thead>
                       <tr>
-                        <th>Fullname</th>
+                        <th>Full Name</th>
                         <th>Username</th>
                         <th>Role</th>
                         <th>Barangay</th>
-                        <th>Action</th>
+                        <th>Actions</th>
                       </tr>
                     </thead>
                     <?php if ($count > 10) { ?>
@@ -88,13 +89,12 @@ require_once '../db/db.php';
                           <th>Username</th>
                           <th>Role</th>
                           <th>Barangay</th>
-                          <th>Action</th>
+                          <th>Actions</th>
                         </tr>
                       </tfoot>
                     <?php } ?>
                     <tbody id='user-table-body'>
                       <?php
-                      require_once '../models/role_model.php';
                       $query = $pdo->prepare("select * from user_policy where id != :id");
                       // writeLog($userData);
                       $query->execute([':id' => $userData['id']]);
